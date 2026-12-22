@@ -5,6 +5,8 @@
 *.md diff=markdown
 *.php diff=php
 
+phpstan.php export-ignore
+
 # >>> package-boost (managed) >>>
 .agents/ export-ignore
 .ai/ export-ignore

@@ -7,26 +7,32 @@ parameters:
 			path: src/Audiences/AudienceResolver.php
 
 		-
-			rawMessage: 'Dynamic call to static method Illuminate\Database\Eloquent\Builder<SanderMuller\Census\Dashboards\UserDashboard>::exists().'
-			identifier: staticMethod.dynamicCall
-			count: 1
-			path: src/Dashboards/UserDashboards.php
+			rawMessage: Cannot cast mixed to string.
+			identifier: cast.string
+			count: 3
+			path: src/CensusServiceProvider.php
 
 		-
-			rawMessage: 'Dynamic call to static method Illuminate\Database\Eloquent\Builder<SanderMuller\Census\Dashboards\UserDashboard>::orderBy().'
-			identifier: staticMethod.dynamicCall
+			rawMessage: 'Parameter #1 $configured of class SanderMuller\Census\Audiences\AudienceResolver constructor expects array<string, array<string, mixed>>, array<mixed> given.'
+			identifier: argument.type
 			count: 1
-			path: src/Dashboards/UserDashboards.php
+			path: src/CensusServiceProvider.php
+
+		-
+			rawMessage: 'Parameter #1 $middleware of method Illuminate\Routing\RouteRegistrar::middleware() expects array|string|null, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: src/CensusServiceProvider.php
+
+		-
+			rawMessage: 'Parameter #1 $value of static method Illuminate\Routing\RouteRegistrar::domain() expects BackedEnum|string, mixed given.'
+			identifier: argument.type
+			count: 1
+			path: src/CensusServiceProvider.php
 
 		-
 			rawMessage: Cannot cast mixed to string.
 			identifier: cast.string
-			count: 1
-			path: src/Http/Controllers/ManageUserDashboardController.php
-
-		-
-			rawMessage: 'Dynamic call to static method Illuminate\Http\Request::validate().'
-			identifier: staticMethod.dynamicCall
 			count: 1
 			path: src/Http/Controllers/ManageUserDashboardController.php
 
@@ -91,18 +97,6 @@ parameters:
 			path: src/Integrations/NovaResourceLocator.php
 
 		-
-			rawMessage: 'Parameter #1 $array of function array_flip expects array<int|string>, array given.'
-			identifier: argument.type
-			count: 1
-			path: src/Introspection/ModelFinder.php
-
-		-
-			rawMessage: 'Parameter #2 $tables of method SanderMuller\Census\Introspection\ModelFinder::reference() expects array<string, int>, array<(int|string)> given.'
-			identifier: argument.type
-			count: 1
-			path: src/Introspection/ModelFinder.php
-
-		-
 			rawMessage: Cannot cast mixed to string.
 			identifier: cast.string
 			count: 3
@@ -127,51 +121,9 @@ parameters:
 			path: src/Introspection/ModelInspector.php
 
 		-
-			rawMessage: Cannot cast mixed to string.
-			identifier: cast.string
-			count: 3
-			path: src/CensusServiceProvider.php
-
-		-
-			rawMessage: 'Parameter #1 $configured of class SanderMuller\Census\Audiences\AudienceResolver constructor expects array<string, array<string, mixed>>, array<mixed> given.'
-			identifier: argument.type
-			count: 1
-			path: src/CensusServiceProvider.php
-
-		-
-			rawMessage: 'Parameter #1 $middleware of method Illuminate\Routing\RouteRegistrar::middleware() expects array|string|null, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: src/CensusServiceProvider.php
-
-		-
-			rawMessage: 'Parameter #1 $value of static method Illuminate\Support\Facades\Route::domain() expects BackedEnum|string, mixed given.'
-			identifier: argument.type
-			count: 1
-			path: src/CensusServiceProvider.php
-
-		-
 			rawMessage: Cannot cast mixed to int.
 			identifier: cast.int
 			count: 2
-			path: src/Stats/StatCalculator.php
-
-		-
-			rawMessage: 'Dynamic call to static method Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>::count().'
-			identifier: staticMethod.dynamicCall
-			count: 1
-			path: src/Stats/StatCalculator.php
-
-		-
-			rawMessage: 'Dynamic call to static method Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>::whereNotNull().'
-			identifier: staticMethod.dynamicCall
-			count: 2
-			path: src/Stats/StatCalculator.php
-
-		-
-			rawMessage: 'Dynamic call to static method Illuminate\Database\Eloquent\Builder<Illuminate\Database\Eloquent\Model>::whereNull().'
-			identifier: staticMethod.dynamicCall
-			count: 1
 			path: src/Stats/StatCalculator.php
 
 		-
