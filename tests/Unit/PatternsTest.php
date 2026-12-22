@@ -17,7 +17,7 @@ final class PatternsTest extends TestCase
     {
         $matched = Patterns::match([['*', 'password']], self::MODEL, self::COLUMNS);
 
-        self::assertSame(['password'], $matched);
+        $this->assertSame(['password'], $matched);
     }
 
     /**
@@ -29,7 +29,7 @@ final class PatternsTest extends TestCase
     {
         $matched = Patterns::match([[self::MODEL, 'email']], self::MODEL, self::COLUMNS);
 
-        self::assertSame(['email'], $matched);
+        $this->assertSame(['email'], $matched);
     }
 
     #[Test]
@@ -37,7 +37,7 @@ final class PatternsTest extends TestCase
     {
         $matched = Patterns::match([['App\\Models\\Video', 'password']], self::MODEL, self::COLUMNS);
 
-        self::assertSame([], $matched);
+        $this->assertSame([], $matched);
     }
 
     #[Test]
@@ -45,7 +45,7 @@ final class PatternsTest extends TestCase
     {
         $matched = Patterns::match([['*', '*_token']], self::MODEL, self::COLUMNS);
 
-        self::assertSame(['remember_token', 'api_token'], $matched);
+        $this->assertSame(['remember_token', 'api_token'], $matched);
     }
 
     #[Test]
@@ -53,6 +53,6 @@ final class PatternsTest extends TestCase
     {
         $matched = Patterns::match([['*', 'password'], [self::MODEL, 'passw*']], self::MODEL, self::COLUMNS);
 
-        self::assertSame(['password'], $matched);
+        $this->assertSame(['password'], $matched);
     }
 }

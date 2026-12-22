@@ -69,7 +69,7 @@ final readonly class ManageUserDashboardController
             'created_by' => $request->user()?->getAuthIdentifier(),
         ]);
 
-        return redirect()->route($this->routeName() . 'dashboards.show', ['dashboard' => $slug]);
+        return to_route($this->routeName() . 'dashboards.show', ['dashboard' => $slug]);
     }
 
     public function edit(string $dashboard): View
@@ -103,7 +103,7 @@ final readonly class ManageUserDashboardController
             'stats' => $this->mergedStats($found, $data['stats'], $audience),
         ]);
 
-        return redirect()->route($this->routeName() . 'dashboards.show', ['dashboard' => $found->slug]);
+        return to_route($this->routeName() . 'dashboards.show', ['dashboard' => $found->slug]);
     }
 
     public function destroy(string $dashboard): RedirectResponse
@@ -111,7 +111,7 @@ final readonly class ManageUserDashboardController
         $audience = $this->audience();
         $this->mutable($dashboard, $audience)->delete();
 
-        return redirect()->route($this->routeName() . 'dashboards.index');
+        return to_route($this->routeName() . 'dashboards.index');
     }
 
     /**

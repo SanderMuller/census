@@ -19,10 +19,7 @@ final class StatReferenceTest extends TestCase
     {
         $reference = new StatReference(FakeStatsModel::class, StatKind::Column, 'status');
 
-        self::assertSame(
-            $reference->toArray(),
-            StatReference::fromArray($reference->toArray())->toArray(),
-        );
+        $this->assertSame($reference->toArray(), StatReference::fromArray($reference->toArray())->toArray());
     }
 
     #[Test]
@@ -63,6 +60,6 @@ final class StatReferenceTest extends TestCase
         $a = new StatReference(FakeStatsModel::class, StatKind::Column, 'status');
         $b = new StatReference(FakeStatsModel::class, StatKind::Relation, 'status');
 
-        self::assertNotSame($a->key(), $b->key());
+        $this->assertNotSame($a->key(), $b->key());
     }
 }

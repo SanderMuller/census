@@ -18,7 +18,7 @@ final class SelectorTest extends TestCase
     #[Test]
     public function it_allows_everything_when_neither_source_whitelists(): void
     {
-        self::assertSame(self::CANDIDATES, new Selector()->apply(self::CANDIDATES));
+        $this->assertSame(self::CANDIDATES, new Selector()->apply(self::CANDIDATES));
     }
 
     #[Test]
@@ -26,7 +26,7 @@ final class SelectorTest extends TestCase
     {
         $selector = new Selector(configWhitelist: ['Video']);
 
-        self::assertSame(['Video'], $selector->apply(self::CANDIDATES));
+        $this->assertSame(['Video'], $selector->apply(self::CANDIDATES));
     }
 
     /**
@@ -38,7 +38,7 @@ final class SelectorTest extends TestCase
     {
         $selector = new Selector(attributeWhitelist: ['User']);
 
-        self::assertSame(['User'], $selector->apply(self::CANDIDATES));
+        $this->assertSame(['User'], $selector->apply(self::CANDIDATES));
     }
 
     #[Test]
@@ -46,7 +46,7 @@ final class SelectorTest extends TestCase
     {
         $selector = new Selector(configWhitelist: ['Video'], attributeWhitelist: ['User']);
 
-        self::assertSame(['Video', 'User'], $selector->apply(self::CANDIDATES));
+        $this->assertSame(['Video', 'User'], $selector->apply(self::CANDIDATES));
     }
 
     #[Test]
@@ -54,7 +54,7 @@ final class SelectorTest extends TestCase
     {
         $selector = new Selector(configBlacklist: ['Video'], attributeWhitelist: ['Video']);
 
-        self::assertSame([], $selector->apply(self::CANDIDATES));
+        $this->assertSame([], $selector->apply(self::CANDIDATES));
     }
 
     #[Test]
@@ -62,7 +62,7 @@ final class SelectorTest extends TestCase
     {
         $selector = new Selector(configWhitelist: ['Video'], attributeBlacklist: ['Video']);
 
-        self::assertSame([], $selector->apply(self::CANDIDATES));
+        $this->assertSame([], $selector->apply(self::CANDIDATES));
     }
 
     #[Test]
@@ -70,7 +70,7 @@ final class SelectorTest extends TestCase
     {
         $selector = new Selector(configWhitelist: ['Video', 'NotDiscovered']);
 
-        self::assertSame(['Video'], $selector->apply(self::CANDIDATES));
+        $this->assertSame(['Video'], $selector->apply(self::CANDIDATES));
     }
 
     #[Test]
@@ -78,7 +78,7 @@ final class SelectorTest extends TestCase
     {
         $selector = new Selector(configBlacklist: ['Audit']);
 
-        self::assertTrue($selector->allows('Video'));
-        self::assertFalse($selector->allows('Audit'));
+        $this->assertTrue($selector->allows('Video'));
+        $this->assertFalse($selector->allows('Audit'));
     }
 }

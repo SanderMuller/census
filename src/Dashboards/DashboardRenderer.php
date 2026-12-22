@@ -10,6 +10,7 @@ use SanderMuller\Census\Introspection\ColumnFacts;
 use SanderMuller\Census\Introspection\ModelBlueprint;
 use SanderMuller\Census\Introspection\ModelFinder;
 use SanderMuller\Census\Introspection\ModelInspector;
+use SanderMuller\Census\Introspection\ModelReference;
 use SanderMuller\Census\Introspection\RelationFacts;
 use SanderMuller\Census\Stats\Stat;
 use SanderMuller\Census\Stats\StatCalculator;
@@ -138,13 +139,7 @@ final readonly class DashboardRenderer
      */
     private function isUsable(string $modelClass): bool
     {
-        foreach ($this->finder->all() as $reference) {
-            if ($reference->class === $modelClass) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->finder->all(), fn (ModelReference $reference) => $reference->class === $modelClass);
     }
 
     private function targetSurvives(StatReference $reference, ModelBlueprint $blueprint): bool
@@ -159,24 +154,12 @@ final readonly class DashboardRenderer
 
     private function hasColumn(ModelBlueprint $blueprint, string $name): bool
     {
-        foreach ($blueprint->columns as $column) {
-            if ($column->name === $name) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($blueprint->columns, fn (ColumnFacts $column) => $column->name === $name);
     }
 
     private function hasRelation(ModelBlueprint $blueprint, string $name): bool
     {
-        foreach ($blueprint->relations as $relation) {
-            if ($relation->name === $name) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($blueprint->relations, fn (RelationFacts $relation) => $relation->name === $name);
     }
 
     /**
