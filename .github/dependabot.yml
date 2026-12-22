@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # One pull request a month for all actions, to keep the number of workflow runs low.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
