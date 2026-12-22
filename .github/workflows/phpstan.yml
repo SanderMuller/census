@@ -4,11 +4,15 @@ permissions:
   contents: read
 
 on:
+  # Pull requests cover the other branches, so a push to one does not run this twice.
   push:
+    branches:
+      - main
     paths:
       - '**.php'
       - 'phpstan.neon.dist'
       - 'phpstan-baseline.neon'
+      - 'phpunit.xml'
       - 'composer.json'
       - 'composer.lock'
       - '.github/workflows/phpstan.yml'
@@ -17,6 +21,7 @@ on:
       - '**.php'
       - 'phpstan.neon.dist'
       - 'phpstan-baseline.neon'
+      - 'phpunit.xml'
       - 'composer.json'
       - 'composer.lock'
       - '.github/workflows/phpstan.yml'
@@ -53,3 +58,8 @@ jobs:
 
       - name: Run PHPStan
         run: ./vendor/bin/phpstan --error-format=github --no-interaction --memory-limit=2G
+
+      # In this job and not in its own workflow: a second job would repeat the whole setup.
+      - name: Run tests
+        if: ${{ !cancelled() }}
+        run: ./vendor/bin/phpunit
