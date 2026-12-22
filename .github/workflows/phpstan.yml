@@ -48,7 +48,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: .cache/phpstan/
-          key: phpstan-result-cache-${{ hashFiles('composer.lock', 'phpstan.neon.dist') }}
+          key: phpstan-result-cache-${{ hashFiles('composer.lock', 'phpstan.neon.dist', 'phpstan.php', 'phpstan-baseline.neon') }}
           restore-keys: phpstan-result-cache-
 
       - name: Run PHPStan
