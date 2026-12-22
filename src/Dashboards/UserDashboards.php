@@ -25,7 +25,7 @@ final class UserDashboards
         }
 
         try {
-            return $this->available = Schema::hasTable((new UserDashboard())->getTable());
+            return $this->available = Schema::hasTable(new UserDashboard()->getTable());
         } catch (Throwable) {
             return $this->available = false;
         }

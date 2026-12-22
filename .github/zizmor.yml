@@ -1,0 +1,7 @@
+rules:
+  # update-changelog.yml needs persist-credentials (the default) so
+  # git-auto-commit-action can push the CHANGELOG commit with the
+  # checkout's stored credential.
+  artipacked:
+    ignore:
+      - update-changelog.yml

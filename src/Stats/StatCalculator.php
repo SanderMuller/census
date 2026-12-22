@@ -3,12 +3,12 @@
 namespace SanderMuller\Census\Stats;
 
 use BackedEnum;
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder as EloquentQueryBuilder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use SanderMuller\Census\Enums\ColumnStatKind;
 use SanderMuller\Census\Introspection\ColumnFacts;
@@ -60,7 +60,7 @@ final readonly class StatCalculator
             ],
         );
 
-        return new CachedStats($entry['stats'], Carbon::parse($entry['calculated_at']));
+        return new CachedStats($entry['stats'], Date::parse($entry['calculated_at']));
     }
 
     /**
