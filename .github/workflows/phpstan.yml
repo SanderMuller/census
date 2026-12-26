@@ -32,9 +32,13 @@ concurrency:
 
 jobs:
   phpstan:
-    name: phpstan
+    name: phpstan (P${{ matrix.php }})
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.6']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,7 +47,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: '8.4'
+          php-version: ${{ matrix.php }}
           coverage: none
 
       - name: Install composer dependencies
@@ -53,8 +57,8 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/phpstan/
-          key: phpstan-result-cache-${{ hashFiles('composer.lock', 'phpstan.neon.dist', 'phpstan.php', 'phpstan-baseline.neon') }}
-          restore-keys: phpstan-result-cache-
+          key: phpstan-result-cache-${{ matrix.php }}-${{ hashFiles('composer.lock', 'phpstan.neon.dist', 'phpstan.php', 'phpstan-baseline.neon') }}
+          restore-keys: phpstan-result-cache-${{ matrix.php }}-
 
       - name: Run PHPStan
         run: ./vendor/bin/phpstan --error-format=github --no-interaction --memory-limit=2G
